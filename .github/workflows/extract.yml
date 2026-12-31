@@ -1,0 +1,38 @@
+name: Extract upload
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract promiseloop.zip into repo root
+        run: |
+          set -e
+          ls -la
+          mkdir -p /tmp/x
+          unzip -o promiseloop.zip -d /tmp/x
+          if [ "$(ls -1 /tmp/x | wc -l)" -eq 1 ] && [ -d "/tmp/x/$(ls -1 /tmp/x)" ]; then
+            SRC="/tmp/x/$(ls -1 /tmp/x)"
+          else
+            SRC=/tmp/x
+          fi
+          echo "SRC=$SRC"
+          ls -la "$SRC"
+          echo '=== ci.yml exact contents ==='
+          cat "$SRC/.github/workflows/ci.yml" || echo 'NO ci.yml in archive'
+          echo '=== end ci.yml ==='
+          cp -a "$SRC"/. .
+          rm -f .github/workflows/ci.yml
+          rm -f promiseloop.zip
+          rm -rf .github/workflows/unzip.yml
+          rm -f .github/workflows/extract.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Extract promiseloop.zip into repo root' || echo 'nothing to commit'
+          git push
