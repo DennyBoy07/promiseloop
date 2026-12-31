@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ meeting.title }}{% endblock %}
+{% block content %}
+<h1>{{ meeting.title }}</h1>
+<p>{{ meeting.project_name }} · {{ meeting.held_on }} · {{ meeting.participants }} · {{ meeting.duration_min }} min · {{ "%.2f"|format(meeting.amp_cost) }} AMP</p>
+<form method="post" action="/meetings/{{ meeting.id }}/extract">
+<button class="btn">Extract promises from transcript</button>
+<label><input type="checkbox" name="use_llm" value="1"> Use BYOK LLM instead of offline rules (needs a key in Settings)</label>
+</form>
+<h2>Transcript</h2>
+<pre class="transcript">{{ meeting.transcript or 'No transcript yet.' }}</pre>
+{% if notes %}
+<h2>Auto notes (from transcript only — nothing invented)</h2>
+<p>{{ notes.summary }}</p>
+<h3>Follow-ups</h3><ul>{% for f in notes.follow_ups %}<li>{{ f }}</li>{% endfor %}</ul>
+<h3>Status update</h3><p>{{ notes.status_update }}</p>
+<h3>Reminders</h3><ul>{% for r in notes.reminders %}<li>{{ r }}</li>{% endfor %}</ul>
+{% endif %}
+<h2>Promises from this meeting</h2>
+<table><tr><th>Promise</th><th>Owner</th><th>Due</th><th>Confidence</th><th>Status</th><th></th></tr>
+{% for p in promises %}<tr><td>{{ p.text }}<br><small>“{{ p.source_sentence }}”</small></td><td>{{ p.owner }}</td><td>{{ p.due_date }}</td><td>{{ p.confidence }} ({{ p.method }})</td><td>{{ p.status }}</td>
+<td>{% if p.status == 'proposed' %}
+<form method="post" action="/promises/{{ p.id }}/approve" style="display:inline"><button class="btn small">Approve → task</button></form>
+<form method="post" action="/promises/{{ p.id }}/reject" style="display:inline"><button class="btn small danger">Reject</button></form>
+{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No promises extracted yet — click “Extract promises” above.</td></tr>{% endfor %}</table>
+{% endblock %}

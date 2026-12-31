@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Client portal{% endblock %}
+{% block content %}
+<h1>Client portal — {{ customer.name }}</h1>
+<p>{{ customer.company }} · {{ customer.email }}</p>
+<h2>Your projects</h2>
+<ul>{% for p in projects %}<li>{{ p.name }} — ${{ "%.2f"|format(p.hourly_rate) }}/h</li>{% else %}<li>No projects.</li>{% endfor %}</ul>
+<h2>Your invoices</h2>
+<table><tr><th>Invoice</th><th>Project</th><th>Total</th><th>Status</th></tr>
+{% for i in invoices %}<tr><td>{{ i.number }}</td><td>{{ i.project_name }}</td><td>${{ "%.2f"|format(i.total) }}</td><td>{{ i.status }}</td></tr>
+{% else %}<tr><td colspan="4">No invoices yet.</td></tr>{% endfor %}</table>
+<h2>Work in progress</h2>
+<table><tr><th>Task</th><th>Project</th><th>Due</th><th>Status</th></tr>
+{% for t in tasks %}<tr><td>{{ t.title }}</td><td>{{ t.project_name }}</td><td>{{ t.due_date }}</td><td>{{ t.status }}</td></tr>
+{% else %}<tr><td colspan="4">Nothing in progress.</td></tr>{% endfor %}</table>
+{% endblock %}

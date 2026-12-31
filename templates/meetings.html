@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Meetings{% endblock %}
+{% block content %}
+<h1>Meetings</h1>
+<p class="lede">Record a call in your browser (microphone — see README: real-mic recording is <b>not yet tested — you can test it yourself</b>), or paste a transcript. Extraction runs offline with no key; add an LLM key in Settings for a BYOK second opinion.</p>
+<div class="recorder">
+<h3>🎙 Record in browser</h3>
+<button id="rec-start" class="btn">Start recording</button>
+<button id="rec-stop" class="btn" disabled>Stop &amp; attach</button>
+<span id="rec-status">Microphone not started.</span>
+<audio id="rec-playback" controls style="display:none"></audio>
+</div>
+<form method="post" class="form">
+<input name="title" placeholder="Meeting title *" required>
+<select name="project_id">{% for p in projects %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+<input name="held_on" type="date">
+<input name="participants" placeholder="Participants, comma separated (e.g. Ana, Denny)">
+<input name="duration_min" type="number" step="0.5" placeholder="Duration (minutes)">
+<textarea name="transcript" rows="8" placeholder="Paste the transcript here — one line per speaker, e.g.&#10;Ana: We'll configure the EU VAT codes.&#10;Denny: I'll send the revised proposal by Friday."></textarea>
+<button class="btn">Save meeting</button></form>
+<table><tr><th>Meeting</th><th>Project</th><th>Date</th><th>Duration</th><th>AMP cost</th><th>Status</th></tr>
+{% for m in meetings %}<tr><td><a href="/meetings/{{ m.id }}">{{ m.title }}</a></td><td>{{ m.project_name }}</td><td>{{ m.held_on }}</td><td>{{ m.duration_min }} min</td><td>{{ "%.2f"|format(m.amp_cost) }}</td><td>{{ m.status }}</td></tr>
+{% else %}<tr><td colspan="6">No meetings yet — the demo workspace seeds one on first run.</td></tr>{% endfor %}</table>
+{% endblock %}

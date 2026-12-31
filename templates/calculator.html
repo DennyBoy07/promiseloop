@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}ROI calculator{% endblock %}
+{% block content %}
+<h1>Nothing goes unbilled. What is that worth to you?</h1>
+<form method="get" class="form">
+<label>Your hourly rate ($)<input name="rate" type="number" step="1" value="{{ rate }}"></label>
+<label>Hours that go unbilled (per person, per week)<input name="hours" type="number" step="0.5" value="{{ hours }}"></label>
+<label>People who bill time<input name="people" type="number" step="1" value="{{ people }}"></label>
+<button class="btn">Calculate</button></form>
+<div class="cards">
+<div class="card"><b>${{ "%.2f"|format(result.recovered) }}</b><span>billed instead of forgotten ({{ result.weeks }} weeks · {{ result.hours }}h)</span></div>
+<div class="card"><b>$0</b><span>PromiseLoop subscription (Conjuro: $15+ per 4 weeks)</span></div>
+<div class="card"><b>${{ "%.2f"|format(result.recovered) }}</b><span>left after paying PromiseLoop</span></div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ invoice.number }}{% endblock %}
+{% block content %}
+<h1>Invoice {{ invoice.number }}</h1>
+<p>{{ invoice.project_name }} · {{ invoice.customer_name }} ({{ invoice.customer_email }}) · {{ invoice.status }} · {{ invoice.currency }}</p>
+<table><tr><th>Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr>
+{% for l in lines %}<tr><td>{{ l.description }}</td><td>{{ l.hours }}</td><td>${{ "%.2f"|format(l.rate) }}</td><td>${{ "%.2f"|format(l.amount) }}</td></tr>{% endfor %}</table>
+<p>Subtotal ${{ "%.2f"|format(invoice.subtotal) }} · VAT ({{ "%.0f"|format(invoice.vat_rate*100) }}%) ${{ "%.2f"|format(invoice.vat) }} · <b>Total ${{ "%.2f"|format(invoice.total) }}</b></p>
+{% if invoice.status == 'draft' %}
+<form method="post" action="/invoices/{{ invoice.id }}/approve"><button class="btn">Approve invoice</button></form>
+<p><small>Approval gate: an invoice is never sent before you approve it.</small></p>
+{% elif invoice.status == 'approved' %}
+<form method="post" action="/invoices/{{ invoice.id }}/send"><button class="btn">Send invoice (0.25 AMP)</button></form>
+{% else %}<p>Sent {{ invoice.sent_at }}.</p>{% endif %}
+<h2>Stripe payload (BYOK — shown for review, sent only with your key)</h2>
+<pre class="transcript">{{ invoice.stripe_payload }}</pre>
+{% if invoice.stripe_payment_link %}<h2>Payment link payload</h2><pre class="transcript">{{ invoice.stripe_payment_link }}</pre>{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+/* PromiseLoop — plain, fast, no build step */
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: #1a1a2e; background: #f7f5ff; }
+header { background: #1a1a2e; color: #fff; padding: 14px 20px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+header .logo { color: #ffd166; font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+header .tag { color: #cfc8f5; font-size: .9rem; }
+nav { background: #2d2a4a; padding: 8px 20px; display: flex; gap: 4px; flex-wrap: wrap; }
+nav a { color: #e8e4ff; text-decoration: none; padding: 6px 10px; border-radius: 6px; font-size: .92rem; }
+nav a:hover { background: #3d3866; }
+main { max-width: 1020px; margin: 0 auto; padding: 20px; }
+footer { text-align: center; color: #666; font-size: .85rem; padding: 24px 16px 40px; }
+h1 { font-size: 1.7rem; margin: .4em 0; }
+h2 { font-size: 1.25rem; margin-top: 1.6em; }
+.lede { color: #444; font-size: 1.05rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: #fff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 14px; }
+.card b { display: block; font-size: 1.4rem; color: #4c1d95; }
+.card span { color: #555; font-size: .85rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin: 12px 0; }
+th, td { border: 1px solid #e5e0f5; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #ede9fe; }
+.form { background: #fff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.form input, .form select, .form textarea { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit; width: 100%; }
+.btn { background: #6d28d9; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; cursor: pointer; font: inherit; text-decoration: none; display: inline-block; }
+.btn:hover { background: #5b21b6; }
+.btn.small { padding: 5px 10px; font-size: .85rem; }
+.btn.danger { background: #b91c1c; }
+.transcript { background: #1a1a2e; color: #e8e4ff; padding: 14px; border-radius: 8px; white-space: pre-wrap; font-size: .9rem; }
+.recorder { background: #fff7e6; border: 1px solid #f5c66b; border-radius: 10px; padding: 14px; margin: 12px 0; }
+small { color: #555; }
+a { color: #6d28d9; }

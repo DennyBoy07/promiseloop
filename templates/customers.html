@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<h1>Customers</h1>
+<form method="post" class="form">
+<input name="name" placeholder="Customer name *" required>
+<input name="email" placeholder="email" type="email">
+<input name="company" placeholder="Company">
+<input name="vat_code" placeholder="EU VAT code (e.g. DE123456789)">
+<input name="notes" placeholder="Notes">
+<button class="btn">Add customer</button></form>
+<table><tr><th>Name</th><th>Email</th><th>Company</th><th>VAT code</th><th>Portal</th></tr>
+{% for c in customers %}<tr><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ c.company }}</td><td>{{ c.vat_code }}</td>
+<td><form method="post" action="/customers/{{ c.id }}/portal-link"><button class="btn small">Get portal link</button></form></td></tr>
+{% else %}<tr><td colspan="5">No customers yet.</td></tr>{% endfor %}</table>
+{% endblock %}

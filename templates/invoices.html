@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block content %}
+<h1>Invoices</h1>
+<p class="lede">Built from delivered work only: pick a project and a draft is made from its finished, not-yet-invoiced tasks. Approve it, then send it (0.25 AMP, free here). Stripe payload is built from the same lines — no charge without your Stripe key.</p>
+<form method="post" class="form">
+<select name="project_id">{% for p in projects %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+<button class="btn">Build draft invoice from delivered work</button></form>
+<table><tr><th>Number</th><th>Project</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+{% for i in invoices %}<tr><td><a href="/invoices/{{ i.id }}">{{ i.number }}</a></td><td>{{ i.project_name }}</td><td>{{ i.customer_name }}</td><td>${{ "%.2f"|format(i.total) }}</td><td>{{ i.status }}</td></tr>
+{% else %}<tr><td colspan="5">No invoices yet.</td></tr>{% endfor %}</table>
+{% endblock %}

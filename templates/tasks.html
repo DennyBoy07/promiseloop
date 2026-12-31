@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<h1>Tasks</h1>
+<form method="post" class="form">
+<input name="title" placeholder="Task title *" required>
+<select name="project_id">{% for p in projects %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+<input name="owner" placeholder="Owner">
+<input name="due_date" type="date">
+<button class="btn">Add task</button></form>
+<table><tr><th>Task</th><th>Project</th><th>Owner</th><th>Due</th><th>Hours</th><th>Status</th><th>Time</th><th></th></tr>
+{% for t in tasks %}<tr><td>{{ t.title }}</td><td>{{ t.project_name }}</td><td>{{ t.owner }}</td><td>{{ t.due_date }}</td><td>{{ "%.2f"|format(t.hours_logged) }}h</td><td>{{ t.status }}</td>
+<td><form method="post" action="/tasks/{{ t.id }}/timer/start" style="display:inline"><button class="btn small">▶ Start</button></form>
+<form method="post" action="/tasks/{{ t.id }}/timer/stop" style="display:inline"><button class="btn small">■ Stop</button></form></td>
+<td>{% if t.status != 'done' %}<form method="post" action="/tasks/{{ t.id }}/done"><button class="btn small">Mark done</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="8">No tasks yet.</td></tr>{% endfor %}</table>
+{% endblock %}

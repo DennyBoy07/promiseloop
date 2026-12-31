@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Promises{% endblock %}
+{% block content %}
+<h1>Promises — review gate</h1>
+<p class="lede">Nothing reaches a client or a task list without your approval. Approve a promise and it becomes a task with an owner and a due date.</p>
+<table><tr><th>Promise</th><th>Meeting</th><th>Owner</th><th>Due</th><th>Status</th><th></th></tr>
+{% for p in promises %}<tr><td>{{ p.text }}<br><small>“{{ p.source_sentence }}”</small></td><td>{{ p.meeting_title }}</td><td>{{ p.owner }}</td><td>{{ p.due_date }}</td><td>{{ p.status }}</td>
+<td>{% if p.status == 'proposed' %}
+<form method="post" action="/promises/{{ p.id }}/approve" style="display:inline"><button class="btn small">Approve → task</button></form>
+<form method="post" action="/promises/{{ p.id }}/reject" style="display:inline"><button class="btn small danger">Reject</button></form>
+{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No promises yet.</td></tr>{% endfor %}</table>
+{% endblock %}

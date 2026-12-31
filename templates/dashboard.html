@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Said. Done. Billed.</h1>
+<p class="lede">Client calls become reviewed promises, promises become owned tasks, finished work becomes invoices you approve. Nothing goes unbilled.</p>
+<div class="cards">
+<div class="card"><b>{{ stats.customers }}</b><span>customers</span></div>
+<div class="card"><b>{{ stats.projects }}</b><span>active projects</span></div>
+<div class="card"><b>{{ stats.meetings }}</b><span>meetings</span></div>
+<div class="card"><b>{{ stats.promises_proposed }}</b><span>promises awaiting review</span></div>
+<div class="card"><b>{{ stats.tasks_open }}</b><span>open tasks</span></div>
+<div class="card"><b>{{ stats.tasks_done }}</b><span>tasks done</span></div>
+<div class="card"><b>{{ stats.invoices_draft }}</b><span>draft invoices</span></div>
+<div class="card"><b>${{ "%.2f"|format(stats.invoiced_total) }}</b><span>approved / sent / paid</span></div>
+<div class="card"><b>{{ "%.2f"|format(stats.amp_balance) }} AMP</b><span>credit balance (free)</span></div>
+<div class="card"><b>{{ stats.wizard_open }}</b><span>Wizard alerts open</span></div>
+</div>
+{% if overdue %}
+<h2>⚠ Overdue tasks</h2>
+<ul>{% for t in overdue %}<li><b>{{ t.title }}</b> — due {{ t.due_date }}, owner {{ t.owner or 'unassigned' }}</li>{% endfor %}</ul>
+{% endif %}
+<h2>Recent tasks</h2>
+<table><tr><th>Task</th><th>Owner</th><th>Due</th><th>Status</th></tr>
+{% for t in recent_tasks %}<tr><td>{{ t.title }}</td><td>{{ t.owner }}</td><td>{{ t.due_date }}</td><td>{{ t.status }}</td></tr>{% else %}<tr><td colspan="4">No tasks yet — add a meeting with a transcript, extract its promises, approve them.</td></tr>{% endfor %}</table>
+<h2>How it works</h2>
+<ol><li><b>Said</b> — record a call (or paste/upload its transcript) on the Meetings page.</li>
+<li><b>Done</b> — extract promises, review each one, approve → it becomes a task with owner + due date. Track time on it.</li>
+<li><b>Billed</b> — finished work lands on a draft invoice. Approve it, then send it (Stripe payload built, no charge without your key).</li></ol>
+<p><a class="btn" href="/meetings">Start a meeting →</a> <a class="btn" href="/wizard">Open the Project Wizard →</a></p>
+{% endblock %}

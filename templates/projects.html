@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<h1>Projects</h1>
+<p class="lede">PromiseLoop is free — no per-project charge, no per-seat charge. (Conjuro charges $15 per 4 weeks per 2 active projects; here the same loop costs $0.)</p>
+<form method="post" class="form">
+<input name="name" placeholder="Project name *" required>
+<select name="customer_id">{% for c in customers %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+<input name="hourly_rate" type="number" step="0.01" placeholder="Hourly rate ($)" value="100">
+<input name="description" placeholder="Description">
+<button class="btn">Add project</button></form>
+<table><tr><th>Project</th><th>Customer</th><th>Rate</th><th>Status</th></tr>
+{% for p in projects %}<tr><td>{{ p.name }}</td><td>{{ p.customer_name }}</td><td>${{ "%.2f"|format(p.hourly_rate) }}/h</td><td>{{ p.status }}</td></tr>
+{% else %}<tr><td colspan="4">No projects yet.</td></tr>{% endfor %}</table>
+{% endblock %}

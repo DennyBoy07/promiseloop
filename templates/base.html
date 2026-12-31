@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromiseLoop — {% block title %}Said. Done. Billed.{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><a class="logo" href="/">✦ PromiseLoop</a>
+<span class="tag">Said. Done. Billed. — free Conjuro-style workspace</span></header>
+<nav>
+<a href="/">Dashboard</a><a href="/customers">Customers</a><a href="/projects">Projects</a>
+<a href="/meetings">Meetings</a><a href="/promises">Promises</a><a href="/tasks">Tasks</a>
+<a href="/invoices">Invoices</a><a href="/wizard">🧙 Wizard</a><a href="/calculator">ROI Calculator</a>
+<a href="/settings">Settings / BYOK</a>
+</nav>
+<main>{% block content %}{% endblock %}</main>
+<footer>PromiseLoop v{{ version|default('1.0.0') }} — clean-room free clone of Conjuro (conjuro.app). Free by default; AI + Stripe are bring-your-own-key slots in Settings. No real money moves without a key.</footer>
+<script src="/static/app.js"></script>
+</body></html>

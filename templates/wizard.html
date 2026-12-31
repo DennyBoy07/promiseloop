@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Project Wizard{% endblock %}
+{% block content %}
+<h1>🧙 Project Wizard</h1>
+<p class="lede">It doesn't wait to be asked. The Wizard walks every project, client and commitment on its own, flags what's slipping and what hasn't been billed yet, and proposes the fix — you approve it before anything changes.</p>
+<table><tr><th>Alert</th><th>Severity</th><th>Proposed fix</th><th></th></tr>
+{% for a in alerts %}<tr><td><b>{{ a.title }}</b><br>{{ a.detail }}</td><td>{{ a.severity }}</td><td>{{ a.fix }}</td>
+<td><form method="post" action="/wizard/{{ a.id }}/resolve"><button class="btn small">Apply fix / resolve</button></form></td></tr>
+{% else %}<tr><td colspan="4">All clear — no slipping commitments, no unbilled work, no unreviewed promises.</td></tr>{% endfor %}</table>
+<p><small>Wizard emails cost 0.10 AMP on Conjuro; here they are in-app alerts, free. A Wizard email draft is generated from the open alerts on the Settings page ledger.</small></p>
+{% endblock %}
